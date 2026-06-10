@@ -4,11 +4,24 @@ import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 
-data = pd.read_csv("car_data.csv")
+data = pd.read_csv("Car_Data.csv")
+
+# Encoding
 
 data["fuel"] = data["fuel"].map({
     "Petrol": 0,
     "Diesel": 1
+})
+
+data["transmission"] = data["transmission"].map({
+    "Manual": 0,
+    "Automatic": 1
+})
+
+data["owner"] = data["owner"].map({
+    "First": 1,
+    "Second": 2,
+    "Third": 3
 })
 
 X = data.drop("selling_price", axis=1)
@@ -21,7 +34,10 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-model = RandomForestRegressor()
+model = RandomForestRegressor(
+    n_estimators=100,
+    random_state=42
+)
 
 model.fit(X_train, y_train)
 
