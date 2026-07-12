@@ -22,7 +22,7 @@ Techno Main Salt Lake
 
 ## 🚀 Live Demo
 
-👉 https://YOUR-STREAMLIT-LINK.streamlit.app
+👉(https://ashish-car-price-predictor.streamlit.app/)
 
 ---
 
